@@ -24,6 +24,7 @@ SQL Server Express, SSMS (Power BI dashboard to follow)
 - Frankfurt am Main has the highest average base rent per m² in Hesse (18.82 €), about 38% above the second-highest, Darmstadt (13.59 €).
 - Surrounding areas are much cheaper, e.g. Offenbach am Main (12.46 €).
 - Median asking rent per m² in Frankfurt rose from 15.45 € (Sep 2018) to 17.05 € (Feb 2020), about +10%. The average rose faster (17.88 € to 20.37 €, about +14%), so part of the increase comes from a small number of very expensive listings pulling the mean up.
+- Smaller apartments are much more expensive per m². In Frankfurt, listings under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
 
 ## Limitations
 - Data is from 2018-2020 and does not reflect current rents.

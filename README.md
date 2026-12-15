@@ -27,6 +27,7 @@ SQL Server Express, SSMS (Power BI dashboard to follow)
 - Smaller apartments are much more expensive per m². In Frankfurt, listings under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
 - Balcony and fitted kitchen show little association with rent per m² for 40-99 m² flats in Frankfurt (16.63-17.80 €/m² across the four groups). Location and building age are not controlled for, so this is not a causal effect.
 - Between Oct 2019 and Feb 2020, average asking rent per m² rose 11.4% in Frankfurt but fell in Darmstadt (-5.2%), Offenbach (-8.4%) and Wiesbaden (-0.4%). Sample sizes for the smaller cities are low (63-175 listings per snapshot), so their changes should be read with caution.
+- Rents vary strongly within Hesse: from 18.82 €/m² in Frankfurt am Main to 5.42 €/m² in Werra-Meißner-Kreis (cities and districts with at least 100 listings).
 
 ## Limitations
 - Data is from 2018-2020 and does not reflect current rents.

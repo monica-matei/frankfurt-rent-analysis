@@ -1,40 +1,46 @@
 # Frankfurt Rent Analysis
 
-Analysis of apartment rental asking prices in Germany, with a focus on Hesse and Frankfurt, using SQL Server.
+SQL Server analysis of apartment rental asking prices in Germany, with a focus on Hesse and Frankfurt.
 
-## Question
-Where is rent per m² highest in Hesse, and how did asking rents in Frankfurt change between 2018 and 2020?
+## Business questions
+1. Which cities and districts in Hesse have the highest asking rent per m²?
+2. How did asking rents in Frankfurt change between 2018 and 2020?
+3. Does the median confirm that increase, or is the average inflated by a few expensive listings?
+4. How does rent per m² differ by apartment size?
+5. Are a balcony or a kitchen associated with higher rent per m²?
+6. How did rents change between snapshots in Frankfurt, Darmstadt, Wiesbaden and Offenbach?
 
 ## Data
 - Source: [Apartment rental offers in Germany (Kaggle)](https://www.kaggle.com/datasets/corrieaar/apartment-rental-offers-in-germany), scraped from ImmoScout24.
 - 268,850 listings from four snapshots: Sep 2018, May 2019, Oct 2019, Feb 2020.
+- Rent figures are base rent (without utilities).
 - Data not included. Download it from Kaggle. The data belongs to ImmoScout24 and is for research purposes only.
 
 ## Tools
-SQL Server Express, SSMS (Power BI dashboard to follow)
+SQL Server Express, SSMS. Techniques: JOIN-free aggregation, GROUP BY / HAVING, CTEs, CASE, window functions (LAG, PERCENTILE_CONT).
 
-## Data cleaning
-1. Imported the CSV as raw text (`immo_raw`).
-2. Created `immo_clean` with proper data types (numbers, dates, 0/1 flags).
-3. Checked duplicates by `scoutId` and snapshot: 0 found.
-4. Removed 333 listings (0.12%) with base rent under 50 € or over 10,000 €, or living space under 10 m² or over 400 m². Result: `immo_analysis` with 268,517 rows.
-5. Added `rent_per_sqm` = base rent / living space.
+## Data cleaning (`sql/01_cleaning.sql`)
+1. Imported the CSV as raw text (`immo_raw`) and kept it untouched.
+2. Created `immo_clean` with proper data types (numbers, dates, 0/1 flags) using `TRY_CAST`.
+3. Checked that no rows were lost (268,850 in both tables) and counted missing values (0 for rent and living space).
+4. Checked duplicates by `scoutId` and snapshot: 0 found.
+5. Removed 333 listings (0.12%) with base rent under 50 € or over 10,000 €, or living space under 10 m² or over 400 m². Result: `immo_analysis` with 268,517 rows.
+6. Added `rent_per_sqm` = base rent / living space, to compare flats of different sizes.
 
-## Findings
-- Frankfurt am Main has the highest average base rent per m² in Hesse (18.82 €), about 38% above the second-highest, Darmstadt (13.59 €).
-- Surrounding areas are much cheaper, e.g. Offenbach am Main (12.46 €).
-- Median asking rent per m² in Frankfurt rose from 15.45 € (Sep 2018) to 17.05 € (Feb 2020), about +10%. The average rose faster (17.88 € to 20.37 €, about +14%), so part of the increase comes from a small number of very expensive listings pulling the mean up.
-- Smaller apartments are much more expensive per m². In Frankfurt, listings under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
-- Balcony and fitted kitchen show little association with rent per m² for 40-99 m² flats in Frankfurt (16.63-17.80 €/m² across the four groups). Location and building age are not controlled for, so this is not a causal effect.
-- Between Oct 2019 and Feb 2020, average asking rent per m² rose 11.4% in Frankfurt but fell in Darmstadt (-5.2%), Offenbach (-8.4%) and Wiesbaden (-0.4%). Sample sizes for the smaller cities are low (63-175 listings per snapshot), so their changes should be read with caution.
-- Rents vary strongly within Hesse: from 18.82 €/m² in Frankfurt am Main to 5.42 €/m² in Werra-Meißner-Kreis (cities and districts with at least 100 listings).
+## Findings (`sql/02_analysis.sql`)
+- **Regional differences:** Frankfurt am Main has the highest average asking rent per m² in Hesse (18.82 €), about 38% above Darmstadt (13.59 €). The lowest among cities and districts with at least 100 listings is Werra-Meißner-Kreis (5.42 €), roughly 3.5 times cheaper than Frankfurt.
+- **Frankfurt over time:** the average rose from 17.88 € (Sep 2018) to 20.37 € (Feb 2020), about +14%. The median rose from 15.45 € to 17.05 €, about +10%, so part of the average's increase comes from a few very expensive listings.
+- **Size effect:** in Frankfurt, flats under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
+- **Amenities:** for 40-99 m² flats in Frankfurt, balcony and kitchen show little association with rent per m² (16.63-17.80 € across the four groups). Location and building age are not controlled for, so this is not a causal effect.
+- **City comparison:** between Oct 2019 and Feb 2020, the average rose 11.4% in Frankfurt but fell in Darmstadt (-5.2%), Offenbach (-8.4%) and Wiesbaden (-0.4%). Darmstadt and Offenbach have only 63-175 listings per snapshot, so their changes may be noise.
 
 ## Limitations
 - Data is from 2018-2020 and does not reflect current rents.
-- Each listing appears once, so the snapshots compare different sets of listings, not the same apartments.
+- Each listing appears once, so snapshots compare different sets of listings, not the same apartments.
 - These are asking rents, not actual contracts.
-- In the `city` column, values mix cities and administrative districts.
-- Listings are not a random sample of the market (e.g. larger flats may stay online longer), so size distributions may not reflect the actual housing stock.
+- Listings are not a random sample of the market (e.g. larger flats may stay online longer), so size distributions may not reflect the real housing stock.
+- The `city` column mixes cities and administrative districts (Kreise).
 
 ## SQL files
-See the `sql/` folder.
+- `sql/01_cleaning.sql`: import check, type conversion, quality checks, analysis table.
+- `sql/02_analysis.sql`: the six business questions.

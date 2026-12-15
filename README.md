@@ -17,7 +17,7 @@ SQL Server analysis of apartment rental asking prices in Germany, with a focus o
 - Data not included. Download it from Kaggle. The data belongs to ImmoScout24 and is for research purposes only.
 
 ## Tools
-SQL Server Express, SSMS. Techniques: JOIN-free aggregation, GROUP BY / HAVING, CTEs, CASE, window functions (LAG, PERCENTILE_CONT).
+SQL Server Express, SSMS. Techniques: aggregation (GROUP BY / HAVING), CTEs, CASE, window functions (LAG, PERCENTILE_CONT).
 
 ## Data cleaning (`sql/01_cleaning.sql`)
 1. Imported the CSV as raw text (`immo_raw`) and kept it untouched.

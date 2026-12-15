@@ -31,6 +31,7 @@ SQL Server Express, SSMS (Power BI dashboard to follow)
 - Each listing appears once, so the snapshots compare different sets of listings, not the same apartments.
 - These are asking rents, not actual contracts.
 - In the `city` column, values mix cities and administrative districts.
+- Listings are not a random sample of the market (e.g. larger flats may stay online longer), so size distributions may not reflect the actual housing stock.
 
 ## SQL files
 See the `sql/` folder.

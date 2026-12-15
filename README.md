@@ -25,6 +25,7 @@ SQL Server Express, SSMS (Power BI dashboard to follow)
 - Surrounding areas are much cheaper, e.g. Offenbach am Main (12.46 €).
 - Median asking rent per m² in Frankfurt rose from 15.45 € (Sep 2018) to 17.05 € (Feb 2020), about +10%. The average rose faster (17.88 € to 20.37 €, about +14%), so part of the increase comes from a small number of very expensive listings pulling the mean up.
 - Smaller apartments are much more expensive per m². In Frankfurt, listings under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
+- Balcony and fitted kitchen show little association with rent per m² for 40-99 m² flats in Frankfurt (16.63-17.80 €/m² across the four groups). Location and building age are not controlled for, so this is not a causal effect.
 
 ## Limitations
 - Data is from 2018-2020 and does not reflect current rents.

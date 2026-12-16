@@ -1,6 +1,6 @@
 # Frankfurt Rent Analysis
 
-SQL Server analysis of apartment rental asking prices in Germany, with a focus on Hesse and Frankfurt.
+SQL Server and Power BI analysis of apartment rental asking prices in Germany, with a focus on Hesse and Frankfurt.
 
 ## Business questions
 1. Which cities and districts in Hesse have the highest asking rent per m²?
@@ -17,7 +17,7 @@ SQL Server analysis of apartment rental asking prices in Germany, with a focus o
 - Data not included. Download it from Kaggle. The data belongs to ImmoScout24 and is for research purposes only.
 
 ## Tools
-SQL Server Express, SSMS. Techniques: aggregation (GROUP BY / HAVING), CTEs, CASE, window functions (LAG, PERCENTILE_CONT).
+SQL Server Express, SSMS, Power BI. Techniques: aggregation (GROUP BY / HAVING), CTEs, CASE, window functions (LAG, PERCENTILE_CONT).
 
 ## Data cleaning (`sql/01_cleaning.sql`)
 1. Imported the CSV as raw text (`immo_raw`) and kept it untouched.
@@ -33,6 +33,14 @@ SQL Server Express, SSMS. Techniques: aggregation (GROUP BY / HAVING), CTEs, CAS
 - **Size effect:** in Frankfurt, flats under 40 m² average 29.89 €/m², almost double the 80-99 m² group (15.52 €/m²).
 - **Amenities:** for 40-99 m² flats in Frankfurt, balcony and kitchen show little association with rent per m² (16.63-17.80 € across the four groups). Location and building age are not controlled for, so this is not a causal effect.
 - **City comparison:** between Oct 2019 and Feb 2020, the average rose 11.4% in Frankfurt but fell in Darmstadt (-5.2%), Offenbach (-8.4%) and Wiesbaden (-0.4%). Darmstadt and Offenbach have only 63-175 listings per snapshot, so their changes may be noise.
+
+## Dashboard
+![Dashboard](dashboard.png)
+
+Power BI dashboard built on aggregated results from the SQL analysis (no individual listings are included). File: `Frankfurt-rent-dashboard.pbix`.
+
+- **KPIs:** average asking rent in Frankfurt across all four snapshots (18.82 €/m²), median asking rent in Feb 2020 (17.05 €/m², about +10% vs Sep 2018), and average asking rent for flats under 40 m² (29.89 €/m²). The first two cards cover different periods and should not be compared directly.
+- **Charts:** rent by city/district, rent by flat size, average vs median rent over time, and rent by balcony/kitchen.
 
 ## Limitations
 - Data is from 2018-2020 and does not reflect current rents.
